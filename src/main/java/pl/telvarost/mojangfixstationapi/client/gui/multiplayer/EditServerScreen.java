@@ -59,7 +59,7 @@ public class EditServerScreen extends Screen {
         this.nameTextField = new TextFieldWidget(this, this.textRenderer, this.width / 2 - 100, 60, 200, 20, this.server == null ? "" : this.server.getName());
         this.nameTextField.setMaxLength(32);
         this.ipTextField = new TextFieldWidget(this, this.textRenderer, this.width / 2 - 100, 106, 200, 20, this.server == null ? "" : this.server.getIp());
-        this.ipTextField.setMaxLength(32);
+        this.ipTextField.setMaxLength(ServerAddress.MAX_ADDRESS_LENGTH);
         this.updateButton();
     }
 

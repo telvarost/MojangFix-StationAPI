@@ -25,8 +25,6 @@ import org.lwjgl.input.Keyboard;
 import pl.telvarost.mojangfixstationapi.client.gui.CallbackButtonWidget;
 
 public class DirectConnectScreen extends Screen {
-    private static final int DEFAULT_PORT = 25565;
-
     private final Screen parent;
     private TextFieldWidget addressField;
     private CallbackButtonWidget connectButton;
@@ -35,17 +33,9 @@ public class DirectConnectScreen extends Screen {
         this.parent = parent;
     }
 
-    public static int parseIntWithDefault(String s, int def) {
-        try {
-            return Integer.parseInt(s.trim());
-        } catch (Exception e) {
-            return def;
-        }
-    }
-
     public static void connect(Minecraft minecraft, String addressText) {
-        String[] split = addressText.split(":");
-        minecraft.setScreen(new ConnectScreen(minecraft, split[0], split.length > 1 ? parseIntWithDefault(split[1], DEFAULT_PORT) : DEFAULT_PORT));
+        ServerAddress address = ServerAddress.parse(addressText);
+        minecraft.setScreen(new ConnectScreen(minecraft, address.getHost(), address.getPort()));
     }
 
     @Override
@@ -70,7 +60,7 @@ public class DirectConnectScreen extends Screen {
         connectButton.active = lastServer.length() > 0;
         this.addressField = new TextFieldWidget(this, this.textRenderer, this.width / 2 - 100, this.height / 4 - 10 + 50 + 18, 200, 20, lastServer);
         this.addressField.focused = true;
-        this.addressField.setMaxLength(128);
+        this.addressField.setMaxLength(ServerAddress.MAX_ADDRESS_LENGTH);
     }
 
     public void removed() {
